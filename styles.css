@@ -363,6 +363,7 @@ h3{
   line-height:1.9;
   color:#c4d0cc}
 .direction-diagram{
+  font-family:"Times New Roman",Times,serif;
   align-self:center;
   border-top:1px solid #526563}
 .direction-step{
@@ -375,6 +376,7 @@ h3{
   color:#a5c9b5;
   padding-top:4px}
 .direction-step h3{
+  font-family:inherit;
   font-size:23px;
   line-height:1.2;
   letter-spacing:0}

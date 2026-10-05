@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430" role="img" aria-labelledby="title desc">
+<title id="title">Robust joint camera pose refinement</title><desc id="desc">Median reprojection error falls from 7.469 to 0.411 pixels on a synthetic four-camera benchmark with 3 percent corrupted correspondences.</desc>
+<rect width="640" height="430" fill="#ecefe9"/>
+<g font-family="Times New Roman,serif" fill="#1d3036">
+<text x="34" y="43" font-size="26">Geometric consistency after refinement</text>
+<text x="34" y="71" font-size="17" fill="#5d6c70">Four-camera synthetic benchmark</text>
+<g stroke="#d0d8ce" stroke-width="1"><path d="M155 111V306M257 111V306M359 111V306M461 111V306M563 111V306"/></g>
+<text x="34" y="164" font-size="19">Before</text><text x="34" y="254" font-size="19">After</text>
+<rect x="155" y="139" width="380.919" height="39" fill="#a4b9a9"/>
+<rect x="155" y="229" width="20.961" height="39" fill="#26776e"/>
+<text x="536" y="127" text-anchor="end" font-size="25">7.469 px</text>
+<text x="188" y="254" font-size="25" fill="#26776e">0.411 px</text>
+<path d="M155 306H563" stroke="#83988b"/>
+<g font-size="16" fill="#5d6c70" text-anchor="middle"><text x="155" y="333">0</text><text x="257" y="333">2</text><text x="359" y="333">4</text><text x="461" y="333">6</text><text x="563" y="333">8</text></g>
+<text x="359" y="360" text-anchor="middle" font-size="17" fill="#5d6c70">Median reprojection error (pixels)</text>
+<path d="M34 382H606" stroke="#c8d2c9"/>
+<text x="34" y="408" font-size="16" fill="#5d6c70">Robust joint SE(3) refinement · 3% corrupted correspondences</text>
+</g></svg>
