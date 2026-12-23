@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do hard driving scenes transfer? · Jinze Gao</title>
+<meta name="description" content="Compare BEVFusion, SparseFusion and DeepInteraction across 12 camera–LiDAR calibration shifts using results from 50 nuScenes driving scenes.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e39;--teal:#087b72;--rust:#b54c25;--line:#d6deda;--muted:#4f6167;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;color:var(--ink);background:#f7f7f2;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+nav,main,footer{width:min(1060px,90%);margin:auto}
+a{color:var(--teal);text-underline-offset:.22em}
+nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;font-size:14px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;font-weight:600}
+nav a:first-child{font:22px var(--serif);color:var(--ink)}
+a:hover{text-decoration:underline}
+header{padding:38px 0 28px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;font-weight:700}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,59px);margin:10px 0 14px}
+header p{max-width:815px;font-size:18px;color:var(--muted)}
+section{background:white;border:1px solid var(--line)}
+.controls{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:24px;padding:22px 30px;border-bottom:1px solid var(--line)}
+label{display:block;font-size:14px;font-weight:600;min-width:0}
+select{display:block;width:100%;font:400 16px "Segoe UI",Arial,sans-serif;padding:10px 7px;border:1px solid #9aada9;border-radius:4px;background:white;color:var(--ink);margin-top:6px;cursor:pointer}
+select:hover,button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.output{display:grid;grid-template-columns:1.45fr 1fr;gap:46px;padding:28px 30px}
+h2{font-size:29px;margin-bottom:14px}
+.reading{font-size:16px;margin-bottom:20px}
+.row{display:flex;gap:14px;align-items:baseline;justify-content:space-between;font-size:14px}
+.row strong{font:26px var(--serif);font-variant-numeric:tabular-nums}
+.track{height:17px;background:#edf0ed;margin:6px 0 14px}
+.fill{height:100%;background:currentColor;transition:width .3s ease}
+.reuse{color:var(--teal)}.best{color:var(--rust)}
+.small,details{font-size:14px;color:var(--muted)}
+aside{border-left:1px solid var(--line);padding-left:32px}
+.metric{display:flex;align-items:baseline;gap:14px;padding-top:10px}
+.metric+.metric{border-top:1px solid var(--line);margin-top:16px;padding-top:18px}
+.metric b{font:36px var(--serif);letter-spacing:-.04em}
+.metric strong{font-size:15px}
+aside p{font-size:15px;color:var(--muted);padding-top:4px}
+.compare{border-top:1px solid var(--line);padding:22px 30px}
+.compare h2{margin-bottom:6px}
+#all{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+button{padding:10px 8px 12px;background:white;border:1px solid var(--line);border-radius:4px;cursor:pointer;color:var(--ink);font:14px "Segoe UI",Arial,sans-serif;text-align:left}
+button strong{display:block;font-size:17px;margin:4px 0 7px}
+button span{display:block;height:5px;background:#c9d5d5}
+button i{display:block;height:100%;background:var(--teal)}
+button[aria-pressed=true]{border-color:var(--teal);background:#e6f5f1;color:#075c55}
+details{padding:20px 0;border-bottom:1px solid var(--line)}
+summary{font-weight:600;color:var(--ink);cursor:pointer}
+details p{margin:10px 0;max-width:84ch}
+@media(max-width:850px){.output{grid-template-columns:1fr;gap:16px}aside{border-left:none;padding:0;border-top:1px solid var(--line)}.controls{grid-template-columns:1fr 1fr;gap:14px}.controls label:first-child{grid-column:1/-1}#all{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:580px){header{padding:24px 0}header p{font-size:16px}.controls,.output,.compare{padding:18px 14px}.controls{gap:12px}.controls label{font-size:13px}select{font-size:16px;padding-left:4px}.row{font-size:13px}.row strong{font-size:23px}h2{font-size:25px}#all{grid-template-columns:repeat(3,1fr);gap:6px}button{font-size:12px;padding:9px 5px}nav a:first-child{font-size:18px}.metric b{font-size:32px}}
+@media(max-width:370px){.controls{grid-template-columns:1fr}#all{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Project"><a href="../#stress-transfer">← Jinze Gao</a><a href="https://github.com/JasonGao1010/stress-set-transfer">View on GitHub ↗</a></nav>
+<main>
+<header>
+<div class="eyebrow">3D detection &nbsp; / &nbsp; nuScenes</div>
+<h1>Do hard driving scenes transfer?</h1>
+<p>You’ve picked the scenes where one detector lost the most detections after a calibration shift. Replay them on a second detector. How many of its failures do you catch?</p>
+</header>
+<section aria-label="Stress-set transfer explorer">
+<noscript>This explorer needs JavaScript. <a href="https://github.com/JasonGao1010/stress-set-transfer#what-transfers">Read the results on GitHub.</a></noscript>
+<div class="controls">
+<label>Scene selector → detector tested<select id="pair"></select></label>
+<label>Calibration shift<select id="shift"></select></label>
+<label>Scene budget<select id="budget"><option value="5">5 of 50</option><option value="10" selected>10 of 50</option><option value="15">15 of 50</option></select></label>
+</div>
+<div class="output" aria-live="polite" aria-atomic="true">
+<div>
+<h2>Share of lost detections caught</h2>
+<p class="reading" id="reading"></p>
+<div class="row reuse"><b id="source"></b><strong id="coverage"></strong></div>
+<div class="track"><div class="fill reuse" id="usedBar"></div></div>
+<div class="row best"><b id="target"></b><strong id="optimal"></strong></div>
+<div class="track"><div class="fill best" id="bestBar"></div></div>
+<p class="small">Both bars span 0–100% of the tested detector’s losses across all 50 scenes.</p>
+</div>
+<aside>
+<div class="metric"><b id="efficiency"></b><strong>Test efficiency</strong></div>
+<p id="effExplanation"></p>
+<div class="metric"><b id="overlap"></b><strong>Scene overlap</strong></div>
+<p id="overlapExplanation"></p>
+</aside>
+</div>
+<div class="compare">
+<h2>Which calibration shift changes the result?</h2>
+<p class="small">Compare test efficiency across all 12 shifts. Select a shift to inspect it above.</p>
+<div id="all" role="group" aria-label="Efficiency by calibration shift"></div>
+</div>
+</section>
+<details>
+<summary>How the study measures a failure and handles ties</summary>
+<p>Each detector sees the same 2,007 keyframes from 50 nuScenes development scenes. A loss occurs when the detector correctly matches an object under clean calibration and misses it after a camera–LiDAR alignment change. We apply one rotation or translation at a time. X, Y and Z indicate translation axes.</p>
+<p>Each detector ranks scenes by lost detections. We average over ties at the selection boundary, so counts may be fractional. The tested detector’s own selection gives the best achievable coverage at the same scene budget. This comparison uses its observed results retrospectively.</p>
+<p>These are raw transfer measures. The <a href="https://github.com/JasonGao1010/stress-set-transfer/blob/main/METHOD.md">full study</a> also adjusts for the driving logs and the number of objects detected under clean calibration.</p>
+</details>
+</main>
+<footer><span>Jinze Gao &amp; Jie Ma</span><a href="https://github.com/JasonGao1010/stress-set-transfer/blob/main/results/development.json">Development results · JSON ↗</a></footer>
+<script src="data.js"></script>
+<script src="explorer.js"></script>
+</body>
+</html>

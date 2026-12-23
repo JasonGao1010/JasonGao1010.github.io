@@ -727,3 +727,88 @@ h1 span{
 body{
   background:white}
 }
+/* Research portfolio */
+:root { --ink:#142e39; --paper:#f7f7f2; --teal:#08766d; --muted:#465d64; --width:1110px }
+.site-header { background:var(--paper) }
+.nav-shell { min-height:70px }
+.night { background:#081e29; color:#f4f8f6 }
+.hero { padding-block:62px; grid-template-columns:1fr 1.15fr; gap:14px }
+.hero .eyebrow, .hero h1 span { color:#72e5d5 }
+.hero h1 span { font-family: "Microsoft Yahei","PingFang SC",sans-serif }
+.hero-statement { font-size:clamp(27px,2.3vw,34px); text-wrap:balance }
+.hero-bio { color:#c0d6dc; font-size:16px; line-height:1.65 }
+.hero .link-button { background:#78ecda; color:#081e29; font-weight:600 }
+.hero .link-button:hover { background:#fff }
+.hero a.text-link:hover { color:#78ecda }
+.hero-figure img { height:auto; mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent) }
+.hero-figure figcaption { text-align:right; color:#a9c2c7; font-size:11px; border:0; padding-top:0 }
+.hero-links { flex-wrap:wrap }
+.text-link,.link-button,.research-index,.timeline p.role { font-size:13px }
+.research-index a { color:var(--ink); font-weight:500; text-decoration:none }
+.research-index a:hover { color:var(--teal); text-decoration:underline }
+.section { padding-block:64px }
+.section-heading { align-items:start; margin-bottom:42px }
+.section-heading .eyebrow { margin-bottom:10px }
+.project-copy,.timeline p:not(.timeline-date),.more p:not(.project-meta),.direction-section p:not(.eyebrow),.section-heading>p:last-child:not(.eyebrow) { font-size:15px; line-height:1.72 }
+.project-heading h3, .more h3 { text-wrap:balance }
+.project-meta,.timeline .timeline-date,.status { font-size:12px }
+.project-copy .byline { font-size:13px }
+.timeline p.role { font-size:13px }
+.panel { background:#fff; border:1px solid var(--line); padding:clamp(24px,3vw,42px); font-size:15px }
+.panel figcaption { text-transform:uppercase; letter-spacing:1.25px; font-weight:600; color:var(--teal); font-size:11px; padding:0 }
+.panel h4 { font:23px/1.25 var(--serif); margin:24px 0 14px }
+.metric { display:grid; grid-template-columns:62px auto 66px; gap:12px; align-items:center; margin-top:10px; font-size:14px; font-variant-numeric:tabular-nums }
+.metric b { text-align:right }
+.metric i { height:12px; background:linear-gradient(to right,#88a2ae var(--v),#ecf1f1 var(--v)) }
+.metric.new { color:var(--teal); font-weight:650 }
+.metric.new i { background:linear-gradient(to right,var(--teal) var(--v),#ecf1f1 var(--v)) }
+.panel small { display:block; margin-top:24px; color:var(--muted); font-size:13px }
+.example h4 { margin-top:12px; font-size:clamp(20px,2.1vw,28px) }
+.example p:not(.eyebrow) { margin-bottom:22px; color:var(--muted) }
+.example .link-button { margin-top:24px }
+.more { display:grid; grid-template-columns:1fr 1fr; gap:68px; margin-top:66px }
+.more .project { margin-top:0 }
+.more h3 { font-size:29px; margin-bottom:16px }
+.more p:not(.project-meta) { color:var(--muted) }
+.direction-step p { font-family:var(--sans); font-size:13px!important }
+#background .section-heading h2 { grid-column:1/-1 }
+@media(max-width:880px) {
+  .hero { grid-template-columns:1fr 1fr; gap:10px }
+  .hero-links { gap:16px }
+  .panel { padding:20px }
+  .project-body,.more { gap:28px }
+}
+@media(max-width:760px) {
+  .hero, .more { grid-template-columns:1fr }
+  .hero { padding-block:42px 20px }
+  .hero .hero-bio { font-size:15px }
+  .hero h1 { font-size:clamp(44px,12vw,65px) }
+  .hero h1 span { font-size:17px; margin-left:13px }
+  .hero-figure { max-width:490px }
+  .project-heading { display:grid; grid-template-columns:auto 1fr; gap:12px }
+  .project-heading>.status { grid-column:2; margin:0; justify-self:start }
+  .project-heading>div { grid-column:2 }
+  .research-index { font-size:12px; gap:9px }
+  .project-meta { font-size:10px }
+  .more { margin-top:44px; gap:39px }
+  .panel { padding:18px }
+  .metric { font-size:13px; gap:6px; grid-template-columns:52px auto 59px }
+  .panel h4 { font-size:20px }
+  .site-header nav a:last-child { display:none }
+  .site-header nav { font-size:12px; gap:12px }
+  .section { padding-block:42px }
+}
+@media(max-width:420px) {
+  .hero-links { gap:13px }
+  .hero-links a { font-size:12px }
+  .hero .link-button { gap:6px; padding:11px 12px }
+  .hero .eyebrow { letter-spacing:1.1px; font-size:10px }
+  .nav-shell { gap:5px; min-height:58px }
+  .brand img { display:none }
+  .research-index { font-size:11px }
+}
+@media print {
+  .night, .hero-bio, .hero h1 span { background:white; color:black }
+  .hero-links,.research-index { display:none }
+  .panel { break-inside:avoid }
+}

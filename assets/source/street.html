@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0}body{background:#081e29}</style><canvas id="c"></canvas>
+<script>
+const ctx = c.getContext('2d'),type=location.search.slice(1),banner=type=='banner',social=type=='social';
+const W=1280,H=banner?332:social?672:844;
+c.width=W*2;c.height=H*2;c.style.width=W+'px';c.style.height=H+'px';ctx.scale(2,2)
+let seed=77;const r=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/2**32),j=()=>r()-.5;
+const ink='#081e29',teal='#71ead9',orange='#ff9761',white='#f3f7ef';
+let ox=banner?907:social?916:600,oy=banner?202:social?395:506,scale=banner?25:social?32:43;
+function proj(x,y,z){let depth=1+(x*.011+y*.019);return [ox+scale*(x*.854-y*.52)/depth,oy-scale*(z+(x*.52+y*.854)*.43)/depth]}
+function path(ps,col,w=1,alpha=1){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.globalAlpha=alpha;ctx.beginPath();ps.forEach(p=>ctx.lineTo(...p));ctx.stroke()}
+function line(a,b,col,w=.9,o=.5){path([proj(...a),proj(...b)],col,w,o)}
+function dot(x,y,z,col,t=.7,a=.9){const [X,Y]=proj(x,y,z);ctx.fillStyle=col;ctx.globalAlpha=a;ctx.beginPath();ctx.arc(X,Y,t,0,Math.PI*2);ctx.fill()}
+let g=ctx.createRadialGradient(ox,oy,8,ox,oy,660);g.addColorStop(0,'#164458');g.addColorStop(1,ink);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)
+for(let i=-22;i<=42;i+=2){line([i,-22,0],[i,46,0],'#479ca8',.55,.23);line([-24,i,0],[35,i,0],'#479ca8',.55,.23)}
+for(let radius of [4,8,12,16,20,24]){
+ let ps=Array.from({length:251},(_,i)=>proj(radius*Math.cos(i/125*Math.PI),radius*Math.sin(i/125*Math.PI),0))
+ path(ps,teal,.9,.21)
+}
+for(let i=0;i<8000;i++){let x=j()*19,y=j()*41;dot(x,y,0,'#85cee3',.35+r()*.65,.1+r()*.44)}
+function stripe(x,y,w,h,a){for(let i=0;i<w*h*45;i++)dot(x+r()*w,y+r()*h,0,white,.4+r()*.6,a*r()+.16)}
+for(let i=-25;i<35;i+=5)for(let x of [-4,0,4])stripe(x,i,.13,2.3,.75)
+for(let side of [-1,1]){
+ let x=side*7.6;stripe(x,-20,.12,50,.8)
+ for(let y=-18;y<=28;y+=.068)dot(x+.07*j(),y,.13,teal,r()+.45,r()*.72)
+ for(let k=0;k<6;k++){
+ let w=3+r()*5,h=2+r()*7,y=-15+k*8.5,x=side*(10+r()*1.8)
+ for(let z=0;z<h;z+=.16+.025*z)for(let b=0;b<7;b+=.11){let face=r()<.64
+ if(r()<.18)continue;let v=face?b:b*w/7,col=z%2.35<.19||v%2<.14?'#a3ede0':face?'#55cabf':'#328da6'
+ if(z%2.35>.65&&z%2.35<1.94&&v%2>.52&&v%2<1.8&&r()<.9)continue
+ dot(x+(face?0:v*side)+j()*.04,y+(face?v:0),z+j()*.09,col,r()*.62+.52,r()*.55+.13)}
+ }
+ for(let y=-16;y<30;y+=6.2){
+ let x=side*8.6;for(let z=0;z<3;z+=.04)dot(x+.14*j(),y+.1*j(),z,teal,.81,.7)
+ for(let k=0;k<635;k++){let a=r()*6.28,b=r()*3.14,d=.35+r()*.98
+ dot(x+d*Math.sin(b)*Math.cos(a),y+d*Math.sin(b)*Math.sin(a),3.25+1.3*d*Math.cos(b),r()<.7?teal:'#88bce5',.44+r()*.7,.19+r()*.64)}
+ }}
+for(let i=0;i<14;i++)stripe(-7.1+i*1.05,6.5,.57,2.45,.96)
+function car(x,y,col,hot){
+ for(let i=0;i<2900;i++){
+ let a=j()*1.9,b=j()*4.26,roof=Math.max(0,Math.min(1,(1.55-Math.abs(b+.13))*1.75)),h=.83+roof*.76;
+ if(r()<.45){if(r()<.56)a=-.94;else b=-2.12;h=.23+r()*.59}
+ if(Math.abs(a)>.8&&Math.abs(b)>1.95)continue
+ if(roof>.01&&roof<.99&&Math.abs(a)<.8&&r()<.89)continue
+ dot(x+a,y+b,h+j()*.065,col,.43+r()*.64,.18+r()*.77)
+ }
+ if(hot){
+ let v=z=>[[-1.18,-2.43],[1.18,-2.43],[1.18,2.43],[-1.18,2.43],[-1.18,-2.43]].map(([a,b])=>proj(x+a,y+b,z))
+ for(let z of [0,1.94])path(v(z),orange,1.6,.94)
+ for(let i=0;i<4;i++)path([v(0)[i],v(1.94)[i]],orange,1.4,.92)
+ }}
+car(5.9,-6.2,teal);car(-5.7,4.7,'#8bccf1');car(1.92,12.4,teal);car(-2,-7,teal);car(-1.53,0.8,'#ff9956',true)
+let mask=ctx.createLinearGradient(0,0,W,0);mask.addColorStop(0,ink);mask.addColorStop(banner?.377:social?.34:.01,ink);mask.addColorStop(banner?.56:social?.60:.16,'#081e2900');mask.addColorStop(.93,'#081e2900');mask.addColorStop(1,'#081e2970')
+ctx.globalAlpha=1;ctx.fillStyle=mask;ctx.fillRect(0,0,W,H)
+if(banner||social){
+let x=56,y=banner?0:140
+function txt(t,x,y,font,color,sp=0){ctx.globalAlpha=1;ctx.font=font;ctx.fillStyle=color;ctx.letterSpacing=sp+'px';ctx.fillText(t,x,y)}
+path([[x,61+y],[x+38,61+y]],orange,3)
+txt('AUTONOMOUS DRIVING   /   ROBOTICS',x+55,67+y,'bold 16px Arial',teal,2.5)
+txt('Jinze Gao',x-4,166+y,'88px Georgia',white,-3)
+txt('高金泽',x+381,159+y,'32px "Microsoft YaHei"',teal,4)
+txt('3D Perception & Multimodal Learning',x,224+y,'31px "Segoe UI"',white)
+txt('Huazhong University of Science and Technology',x,278+y,'21px "Segoe UI"','#afcbd2')
+}
+</script>
