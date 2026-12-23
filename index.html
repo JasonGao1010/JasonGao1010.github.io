@@ -13,11 +13,11 @@
   <title>Jinze Gao | 3D Perception & Multimodal Learning</title>
   <link rel="canonical" href="https://jasongao1010.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="shell nav-shell"><a class="brand" href="#top" aria-label="Jinze Gao, home"><img src="assets/mark.svg" width="32" height="32" alt=""><span>Jinze Gao</span></a><nav aria-label="Main navigation"><a href="#research">Research</a><a href="transfer/">Interactive results</a><a href="#background">Experience</a><a href="#contact">Contact</a></nav></div></header>
+  <header class="site-header"><div class="shell nav-shell"><a class="brand" href="#top" aria-label="Jinze Gao, home"><img src="assets/mark.svg" width="32" height="32" alt=""><span>Jinze Gao</span></a><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#direction">Interests</a><a href="#background">Experience</a><a href="#contact">Contact</a></nav></div></header>
   <main id="main">
     <div class="night">
       <section class="shell hero" id="top" aria-labelledby="name">
@@ -27,7 +27,7 @@
           <p class="hero-statement">How do we know when a perception system is wrong?</p>
           <p class="hero-bio">I study how autonomous vehicles and robots perceive unfamiliar objects and respond to sensor errors. I’m an undergraduate in Automation at Huazhong University of Science and Technology, working with Prof. Jie Ma.</p>
           <div class="hero-links">
-            <a class="link-button" href="transfer/">Try the driving study <span aria-hidden="true">↗</span></a>
+            <a class="link-button" href="#research">Selected papers <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="https://github.com/JasonGao1010" rel="me">GitHub ↗</a>
             <a class="text-link" href="mailto:u202315082@hust.edu.cn">Email</a>
           </div>
@@ -55,26 +55,21 @@
         <div class="project-heading">
           <span class="project-number">01</span>
           <div><p class="project-meta">Open-world perception · Jun – Nov 2026</p>
-            <h3>SERVE</h3>
-            <p class="project-subtitle">Semantic Evidence from Return Verification for LiDAR Segmentation</p>
+            <h3>SERVE: Semantic Evidence from Return Verification for LiDAR Segmentation</h3>
+            <p class="project-subtitle"><strong>Jinze Gao</strong> and Jie Ma</p>
           </div><span class="status">Submitted to ICLR 2027</span>
         </div>
         <div class="project-body">
           <div class="project-copy">
-            <p class="project-question">Can a vehicle spot an obstacle it has never seen during training?</p>
-            <p>I trained SERVE on normal LiDAR scans and stored point features from familiar scenes in a memory bank. For each new point, the model checks whether the surrounding geometry and semantic context at several scales support its match to the stored features.</p>
-            <p>On the hidden <strong>Spotting the Unexpected</strong> test set, average precision rose by <strong>8.78 percentage points</strong> over LIDO. With recall fixed at 95%, the false positive rate fell by <strong>75.6%</strong> relative to LIDO.</p>
-            <p class="byline"><strong>Jinze Gao</strong> · Jie Ma &nbsp; / &nbsp; First author</p>
+            <p class="project-question">Why would a network label a small obstacle in the road as a car?</p>
+            <p>A segmentation model trained on familiar road users has a label available for every point, even when the object falls outside its vocabulary. I wanted to know what a close match to a normal point could tell us about an unfamiliar one.</p>
+            <p>SERVE retrieves four entries from a memory of normal LiDAR returns. A second predictor estimates which entries a point in these surroundings would retrieve. In the example shown, the local context gives very little support to the four matches. The point keeps its semantic label, <em>car</em>, while the anomaly score flags it for inspection.</p>
+            <p>I tested the role of context by swapping neighborhoods between points matched on predicted class and range, with the retrieved entries held fixed.</p>
+            <div class="refs"><a class="text-link" href="https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md">Method and ablation ↗</a><a class="text-link" href="assets/serve-cases.png">Compare two predictions ↗</a></div>
           </div>
-          <figure class="panel">
-            <figcaption>Spotting the Unexpected &nbsp; / &nbsp; Hidden test set</figcaption>
-            <h4>Average precision ↑</h4>
-            <div class="metric"><span>LIDO</span><i style="--v:37.475%"></i><b>14.99%</b></div>
-            <div class="metric new"><span>SERVE</span><i style="--v:59.425%"></i><b>23.77%</b></div>
-            <h4>False positive rate at 95% recall ↓</h4>
-            <div class="metric"><span>LIDO</span><i style="--v:85.725%"></i><b>34.29%</b></div>
-            <div class="metric new"><span>SERVE</span><i style="--v:20.925%"></i><b>8.37%</b></div>
-            <small>Both charts use a 0–40% scale.</small>
+          <figure class="evidence">
+            <a href="assets/serve-query.png"><img src="assets/serve-query.png" width="720" height="496" alt="A point on an obstacle is classified as a car. Rings show the same point in the camera and LiDAR views."></a>
+            <figcaption><strong>One return, two decisions.</strong> The rings mark the same return. The camera view is for illustration. The detector uses LiDAR alone. STU, sequence 125, frame 16. From our manuscript, Fig. 1.</figcaption>
           </figure>
         </div>
       </article>
@@ -82,26 +77,21 @@
         <div class="project-heading">
           <span class="project-number">02</span>
           <div><p class="project-meta">3D object detection · Jan – Jul 2026</p>
-            <h3>When Does a Model-Mined Stress Set Transfer?</h3>
-            <p class="project-subtitle">A Utility- and Reference-Aware Audit in 3D Detection</p>
+            <h3>When Does a Model-Mined Stress Set Transfer? A Utility- and Reference-Aware Audit in 3D Detection</h3>
+            <p class="project-subtitle"><strong>Jinze Gao</strong> and Jie Ma</p>
           </div><span class="status">Submitted to AAAI 2027</span>
         </div>
         <div class="project-body">
           <div class="project-copy">
-            <p class="project-question">If you could retest just 10 of 50 scenes, would you pick the ones that fooled the last model?</p>
-            <p>I tested BEVFusion, SparseFusion and DeepInteraction under 12 camera–LiDAR calibration shifts on nuScenes. At a 20% scene budget, a detector’s ten hardest scenes captured a median <strong>42.2%</strong> of another detector’s lost detections across 72 comparisons.</p>
-            <p>Even the better of two source models’ sets missed scenes the target needed. This limitation accounted for <strong>87.6–96.3%</strong> of the mean gap to the best target-specific selection when choosing by scene overlap, across three loss measures and two data splits.</p>
-            <p class="byline"><strong>Jinze Gao</strong> · Jie Ma &nbsp; / &nbsp; First author</p>
-            <a class="text-link" href="https://github.com/JasonGao1010/stress-set-transfer">Code, data &amp; reproduction ↗</a>
+            <p class="project-question">Which driving scenes should we replay after a detector update?</p>
+            <p>I tested how well difficult scenes transfer between BEVFusion, SparseFusion and DeepInteraction under camera–LiDAR calibration shifts. In one test, DeepInteraction selected eight of SparseFusion’s ten hardest scenes. BEVFusion selected seven, yet exposed eight more missed detections.</p>
+            <p>Why did the ranking reverse? Overlap counts every scene outside the top ten as a miss. Some of those scenes still reveal many failures. I measured overlap and loss coverage separately, then compared the captured loss with the best selection possible at the same budget.</p>
+            <div class="refs"><a class="text-link" href="https://github.com/JasonGao1010/stress-set-transfer#when-more-overlap-catches-fewer-failures">Reproduce the example ↗</a><a class="text-link" href="https://github.com/JasonGao1010/stress-set-transfer">Code and data ↗</a><a class="text-link" href="transfer/">Supplement ↗</a></div>
           </div>
-          <aside class="panel example">
-            <p class="eyebrow">Interactive study &nbsp; / &nbsp; nuScenes</p>
-            <h4>BEVFusion → SparseFusion</h4>
-            <p>Keep the detector pair and the ten-scene budget fixed. Shift the calibration along the Z axis by 10 cm in either direction. How much of the best possible loss coverage do the reused scenes retain?</p>
-            <div class="metric"><span>−10 cm</span><i style="--v:57.4%"></i><b>57.4%</b></div>
-            <div class="metric new"><span>+10 cm</span><i style="--v:85.4%"></i><b>85.4%</b></div>
-            <a class="link-button" href="transfer/">Explore all 216 comparisons <span aria-hidden="true">→</span></a>
-          </aside>
+          <figure class="evidence">
+            <a href="assets/nu0332-pair.png"><img src="assets/nu0332-pair.png" alt="Predicted boxes on a pedestrian crossing before and after a yaw error."></a>
+            <figcaption><strong>Same camera frame, different calibration.</strong> Look at the pedestrian on the right. A +1° yaw shift changes the projected box. BEVFusion on nuScenes, scene 0332. <a href="https://github.com/JasonGao1010/stress-set-transfer/blob/main/assets/qualitative.pdf">All camera examples ↗</a></figcaption>
+          </figure>
         </div>
       </article>
       <article class="project" id="calibration">
@@ -118,13 +108,12 @@
             <p>I projected LiDAR points into camera images and refined feature matches across four 200° fisheye cameras. I then optimized the camera poses together with two stages of bundle adjustment.</p>
             <p>On Dongfeng vehicle data, RMS reprojection error fell by <strong>15.1%</strong> and the optimization objective by <strong>32.2%</strong>. I delivered the calibration code and technical report to the project team.</p>
           </div>
-          <figure class="panel">
-            <figcaption>Dongfeng vehicle data &nbsp; / &nbsp; Four fisheye cameras</figcaption>
-            <h4>RMS reprojection error ↓</h4>
-            <div class="metric"><span>Before</span><i style="--v:81.35%"></i><b>3.254 px</b></div>
-            <div class="metric new"><span>After</span><i style="--v:69.05%"></i><b>2.762 px</b></div>
-            <small>Scale: 0–4 pixels. Lower error means projected features land closer to their observed image positions.</small>
-          </figure>
+          <aside class="follow">
+            <p class="eyebrow">From calibration to perception</p>
+            <h4>Which error should guide an update?</h4>
+            <p>Reprojection error measures how well image observations agree with the estimated geometry. A lane detector has a different objective. I took this distinction into my next experiment and tested proposed corrections against their effect on lane detection.</p>
+            <a class="text-link" href="#lane">Online calibration for BEV lanes ↓</a>
+          </aside>
         </div>
       </article>
       <div class="more">
