@@ -1,6 +1,6 @@
-"""Build data.js from the public stress-set-transfer checkout.
+"""Build data.js from the public Stress-Transfer checkout.
 
-Usage: python extract.py [path/to/stress-set-transfer/results/development.json]
+Usage: python extract.py [path/to/Stress-Transfer/results/development.json]
 """
 from pathlib import Path
 import json
@@ -8,7 +8,7 @@ import math
 import sys
 
 here = Path(__file__).resolve().parent
-path = Path(sys.argv[1]) if sys.argv[1:] else here.parents[1] / 'stress-set-transfer/results/development.json'
+path = Path(sys.argv[1]) if sys.argv[1:] else here.parents[1] / 'Stress-Transfer/results/development.json'
 study = json.loads(path.read_text(encoding='utf8'))['outcomes']['lost_clean_tp_count']
 detectors = {'bevfusion_mit': 'BEVFusion', 'sparsefusion_r50': 'SparseFusion',
              'deepinteraction_base': 'DeepInteraction'}

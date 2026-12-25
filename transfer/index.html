@@ -61,7 +61,7 @@ details p{margin:10px 0;max-width:84ch}
 </style>
 </head>
 <body>
-<nav aria-label="Project"><a href="../#stress-transfer">← Jinze Gao</a><a href="https://github.com/JasonGao1010/stress-set-transfer">View on GitHub ↗</a></nav>
+<nav aria-label="Project"><a href="../#stress-transfer">← Jinze Gao</a><a href="https://github.com/JasonGao1010/Stress-Transfer">View on GitHub ↗</a></nav>
 <main>
 <header>
 <div class="eyebrow">3D detection &nbsp; / &nbsp; nuScenes</div>
@@ -69,7 +69,7 @@ details p{margin:10px 0;max-width:84ch}
 <p>You’ve picked the scenes where one detector lost the most detections after a calibration shift. Replay them on a second detector. How many of its failures do you catch?</p>
 </header>
 <section aria-label="Stress-set transfer explorer">
-<noscript>This explorer needs JavaScript. <a href="https://github.com/JasonGao1010/stress-set-transfer#what-transfers">Read the results on GitHub.</a></noscript>
+<noscript>This explorer needs JavaScript. <a href="https://github.com/JasonGao1010/Stress-Transfer/blob/main/results.md#what-transfers-across-the-scene-pool">Read the results on GitHub.</a></noscript>
 <div class="controls">
 <label>Scene selector → detector tested<select id="pair"></select></label>
 <label>Calibration shift<select id="shift"></select></label>
@@ -102,10 +102,10 @@ details p{margin:10px 0;max-width:84ch}
 <summary>How the study measures a failure and handles ties</summary>
 <p>Each detector sees the same 2,007 keyframes from 50 nuScenes development scenes. A loss occurs when the detector correctly matches an object under clean calibration and misses it after a camera–LiDAR alignment change. We apply one rotation or translation at a time. X, Y and Z indicate translation axes.</p>
 <p>Each detector ranks scenes by lost detections. We average over ties at the selection boundary, so counts may be fractional. The tested detector’s own selection gives the best achievable coverage at the same scene budget. This comparison uses its observed results retrospectively.</p>
-<p>These are raw transfer measures. The <a href="https://github.com/JasonGao1010/stress-set-transfer/blob/main/METHOD.md">full study</a> also adjusts for the driving logs and the number of objects detected under clean calibration.</p>
+<p>These are raw transfer measures. The <a href="https://github.com/JasonGao1010/Stress-Transfer/blob/main/METHOD.md">full study</a> also adjusts for the driving logs and the number of objects detected under clean calibration.</p>
 </details>
 </main>
-<footer><span>Jinze Gao &amp; Jie Ma</span><a href="https://github.com/JasonGao1010/stress-set-transfer/blob/main/results/development.json">Development results · JSON ↗</a></footer>
+<footer><span>Jinze Gao &amp; Jie Ma</span><a href="https://github.com/JasonGao1010/Stress-Transfer/blob/main/results/development.json">Development results · JSON ↗</a></footer>
 <script src="data.js"></script>
 <script src="explorer.js"></script>
 </body>

@@ -86,11 +86,11 @@
             <p class="project-question">Which driving scenes should we replay after a detector update?</p>
             <p>I tested how well difficult scenes transfer between BEVFusion, SparseFusion and DeepInteraction under camera–LiDAR calibration shifts. In one test, DeepInteraction selected eight of SparseFusion’s ten hardest scenes. BEVFusion selected seven, yet exposed eight more missed detections.</p>
             <p>Why did the ranking reverse? Overlap counts every scene outside the top ten as a miss. Some of those scenes still reveal many failures. I measured overlap and loss coverage separately, then compared the captured loss with the best selection possible at the same budget.</p>
-            <div class="refs"><a class="text-link" href="https://github.com/JasonGao1010/stress-set-transfer#when-more-overlap-catches-fewer-failures">Reproduce the example ↗</a><a class="text-link" href="https://github.com/JasonGao1010/stress-set-transfer">Code and data ↗</a><a class="text-link" href="transfer/">Supplement ↗</a></div>
+            <div class="refs"><a class="text-link" href="https://github.com/JasonGao1010/Stress-Transfer/blob/main/results.md#when-more-overlap-catches-fewer-failures">Reproduce the example ↗</a><a class="text-link" href="https://github.com/JasonGao1010/Stress-Transfer">Code and data ↗</a><a class="text-link" href="transfer/">Supplement ↗</a></div>
           </div>
           <figure class="evidence">
             <a href="assets/nu0332-pair.png"><img src="assets/nu0332-pair.png" alt="Predicted boxes on a pedestrian crossing before and after a yaw error."></a>
-            <figcaption><strong>Same camera frame, different calibration.</strong> Look at the pedestrian on the right. A +1° yaw shift changes the projected box. BEVFusion on nuScenes, scene 0332. <a href="https://github.com/JasonGao1010/stress-set-transfer/blob/main/assets/qualitative.pdf">All camera examples ↗</a></figcaption>
+            <figcaption><strong>Same camera frame, different calibration.</strong> Look at the pedestrian on the right. A +1° yaw shift changes the projected box. BEVFusion on nuScenes, scene 0332. <a href="https://github.com/JasonGao1010/Stress-Transfer/blob/main/assets/qualitative.pdf">All camera examples ↗</a></figcaption>
           </figure>
         </div>
       </article>
