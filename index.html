@@ -12,7 +12,7 @@
   <title>Jinze Gao | 3D Perception & Multimodal Learning</title>
   <link rel="canonical" href="https://jasongao1010.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,18 +54,21 @@
             <p class="project-subtitle"><strong>Jinze Gao</strong> and Jie Ma</p>
           </div><span class="status">Submitted to ICLR 2027</span>
         </div>
+        <figure class="evidence method">
+          <a href="assets/serve-method.png" aria-label="Open the original SERVE method figure at full resolution">
+            <img src="assets/serve-method.png" width="2520" height="1124" alt="SERVE training and reference verification. A point retrieves four normal prototypes. A neighborhood predictor estimates how likely those matches are.">
+          </a>
+          <figcaption><strong>Figure 2. Training and reference verification.</strong> SERVE checks whether a point’s four closest matches are likely in its surroundings.</figcaption>
+        </figure>
         <div class="project-body">
           <div class="project-copy">
-            <p class="project-question">Why would a network label a small obstacle in the road as a car?</p>
-            <p>A segmentation model assigns a known class to every point, even on an unfamiliar object. I wanted to know when a close match to a familiar shape could be misleading.</p>
-            <p>SERVE retrieves four entries from a memory of normal LiDAR returns. A second predictor estimates which entries a point in these surroundings would retrieve. Here, the probability of the four matches falls from 1.28% to 0.0316% when the predictor sees the neighborhood. The point keeps its semantic label, <em>car</em>, while the anomaly score flags it for inspection.</p>
-            <p>When I swapped neighborhoods between points of the same predicted class and range band, validation AP fell from 50.51% to 43.99%.</p>
-            <div class="refs"><a class="text-link" href="https://github.com/JasonGao1010/SERVE">Code and method ↗</a><a class="text-link" href="https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md">Case study ↗</a><a class="text-link" href="assets/serve-cases.png">Compare two predictions ↗</a></div>
+            <p class="project-question">Why would a LiDAR model label a road obstacle as a car?</p>
+            <div class="refs"><a class="text-link" href="https://github.com/JasonGao1010/SERVE">Source code ↗</a><a class="text-link" href="https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md">Case study ↗</a><a class="text-link" href="https://github.com/JasonGao1010/SERVE/blob/main/results.md">Results and ablations ↗</a></div>
           </div>
-          <figure class="evidence">
-            <a href="assets/serve-query.png"><img src="assets/serve-query.png" width="720" height="496" alt="A point on an obstacle is classified as a car. Rings show the same point in the camera and LiDAR views."></a>
-            <figcaption><strong>One return, two decisions.</strong> The rings mark the same return. The camera view is for illustration. The detector uses LiDAR alone. STU, sequence 125, frame 16. From our manuscript, Fig. 1.</figcaption>
-          </figure>
+          <div class="project-copy">
+            <p>The <a href="assets/serve-query.png">obstacle in this scan</a> resembles a car in isolation. At its range, the four retrieved matches carry 1.28% probability. That falls to 0.0316% given the neighborhood, helping SERVE flag the point.</p>
+            <p>When I swapped neighborhoods within the same predicted class and range band, validation AP fell from <strong>50.51% to 43.99%</strong>. <a href="assets/serve-cases.png">Compare predictions&nbsp;↗</a></p>
+          </div>
         </div>
       </article>
       <article class="project" id="stress-transfer">

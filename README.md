@@ -40,4 +40,4 @@ The [extractor](transfer/extract.py) reads transfer outcomes from `results/devel
 
 ### Figure credits
 
-The SERVE panels come from Figures 1 and 4 of Gao and Ma, *Semantic Evidence from Return Verification for LiDAR Segmentation*, using Spotting the Unexpected data (Nekrasov et al., 2025). The [paired camera views](https://github.com/JasonGao1010/Stress-Transfer/blob/main/assets/qualitative.pdf) show nuScenes scenes 0332, 0915 and 0039 (Caesar et al., CVPR 2020). Sensor data and images retain the respective dataset terms.
+The SERVE panels come from Figures 1, 2 and 4 of Gao and Ma, *Semantic Evidence from Return Verification for LiDAR Segmentation*, using Spotting the Unexpected data (Nekrasov et al., 2025). Figure 2 uses tensor and vector symbols adapted from [ML Visuals](https://github.com/dair-ai/ml-visuals) (Saravia, 2021). The [paired camera views](https://github.com/JasonGao1010/Stress-Transfer/blob/main/assets/qualitative.pdf) show nuScenes scenes 0332, 0915 and 0039 (Caesar et al., CVPR 2020). Sensor data and images retain the respective dataset terms.

@@ -748,6 +748,8 @@ body{
 .evidence img { width:100%; height:auto; display:block }
 .evidence figcaption { font-size:14px; line-height:1.6 }
 .evidence figcaption strong { color:var(--ink) }
+.evidence.method { margin-top:32px }
+.evidence.method + .project-body { align-items:start }
 .evidence a { color:var(--teal) }
 .refs { display:flex; gap:10px 20px; flex-wrap:wrap; margin-top:22px }
 .follow { padding:26px 30px; background:#e6efea; border-left:3px solid var(--teal) }
