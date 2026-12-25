@@ -2,10 +2,7 @@
 
 [**Visit the site**](https://jasongao1010.github.io/) · [**GitHub profile**](https://github.com/JasonGao1010)
 
-[![Jinze Gao — 3D perception and multimodal learning. Illustration of a car in a point cloud.](assets/social.jpg)](https://jasongao1010.github.io/)
-
 I work on 3D perception for autonomous driving and robotics at Huazhong University of Science and Technology. The site brings together my research on unknown obstacles, camera–LiDAR robustness and sensor calibration.
-
 
 ### Research notes
 
@@ -23,7 +20,6 @@ Visit [localhost:8000](http://localhost:8000). GitHub Pages serves the same file
 
 - [Home](index.html) and [styles](styles.css) present the manuscripts, methods, projects and academic background.
 - [Stress-Transfer](https://jasongao1010.github.io/transfer/) pairs a draggable calibration comparison with 216 cross-detector trials. [Source](transfer/) · [Development data](https://github.com/JasonGao1010/Stress-Transfer/tree/main/data)
-- [Street illustration](assets/source/street.html) draws a synthetic point cloud in Canvas. Open with `?street`, `?social` or `?banner` for the three compositions.
 
 ### Rebuild the explorer
 

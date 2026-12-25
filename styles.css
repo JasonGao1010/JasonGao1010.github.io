@@ -83,10 +83,10 @@ section[id],article[id]{
   text-decoration:underline}
 .hero{
   display:grid;
-  grid-template-columns:1fr 1.05fr;
+  grid-template-columns:1fr 1.08fr;
   align-items:center;
-  gap:36px;
-  padding-block:82px 65px}
+  gap:clamp(44px,6vw,90px);
+  padding-block:70px}
 .eyebrow{
   font-size:11px;
   line-height:1.6;
@@ -103,7 +103,7 @@ h1{
   margin-top:20px}
 h1 span{
   display:inline-block;
-  font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;
+  font-family:"Microsoft Yahei","PingFang SC",sans-serif;
   font-size:20px;
   letter-spacing:4px;
   color:var(--muted);
@@ -111,16 +111,15 @@ h1 span{
   vertical-align:middle}
 .hero-statement{
   font-family:var(--serif);
-  font-size:35px;
-  line-height:1.22;
-  letter-spacing:-.8px;
-  margin-top:24px}
+  font-size:clamp(29px,2.55vw,36px);
+  text-wrap:balance;
+  line-height:1.18;
+  letter-spacing:-.8px}
 .hero-bio{
   color:var(--muted);
-  font-size:15px;
-  max-width:460px;
-  margin-top:23px;
-  line-height:1.8}
+  font-size:16px;
+  margin-top:16px;
+  line-height:1.66}
 .affiliation{
   font-size:12px;
   line-height:1.7;
@@ -128,6 +127,7 @@ h1 span{
   color:var(--muted)}
 .hero-links{
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   gap:28px;
   margin-top:29px}
@@ -153,10 +153,6 @@ h1 span{
 .text-link:hover{
   text-decoration-color:var(--teal);
   color:var(--teal)}
-.hero-figure{
-  align-self:center}
-.hero-figure img{
-  width:100%}
 figcaption{
   font-size:11px;
   color:var(--muted);
@@ -172,9 +168,6 @@ figcaption{
   margin-top:4px;
   font-size:10px;
   color:var(--muted)}
-.hero-figure figcaption{
-  border-top:1px solid var(--line);
-  padding-top:13px}
 .research-index{
   display:flex;
   flex-wrap:wrap;
@@ -451,10 +444,6 @@ h3{
   margin:0}
 .site-footer a{
   text-decoration:none}
-@media(min-width:1500px){
-  .hero{
-  padding-block:100px 78px}
-}
 @media(max-width:1050px){
   .shell{
   width:calc(100% - 56px)}
@@ -517,20 +506,13 @@ h1 span{
   font-size:17px;
   letter-spacing:3px}
 .hero-statement{
-  font-size:33px;
-  margin-top:20px}
+  font-size:30px}
 .hero-bio{
   font-size:14px;
   max-width:510px;
   margin-top:20px}
 .hero-links{
   margin-top:25px}
-.hero-figure{
-  max-width:550px;
-  width:100%;
-  justify-self:center}
-.hero-figure img{
-  max-height:410px}
 .research-index{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -711,18 +693,6 @@ body{
 :root { --ink:#142e39; --paper:#f7f7f2; --teal:#08766d; --muted:#465d64; --width:1110px }
 .site-header { background:var(--paper) }
 .nav-shell { min-height:70px }
-.night { background:#081e29; color:#f4f8f6 }
-.hero { padding-block:62px; grid-template-columns:1fr 1.15fr; gap:14px }
-.hero .eyebrow, .hero h1 span { color:#72e5d5 }
-.hero h1 span { font-family: "Microsoft Yahei","PingFang SC",sans-serif }
-.hero-statement { font-size:clamp(27px,2.3vw,34px); text-wrap:balance }
-.hero-bio { color:#c0d6dc; font-size:16px; line-height:1.65 }
-.hero .link-button { background:#78ecda; color:#081e29; font-weight:600 }
-.hero .link-button:hover { background:#fff }
-.hero a.text-link:hover { color:#78ecda }
-.hero-figure img { height:auto; mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent) }
-.hero-figure figcaption { text-align:right; color:#a9c2c7; font-size:11px; border:0; padding-top:0 }
-.hero-links { flex-wrap:wrap }
 .text-link,.link-button,.research-index,.timeline p.role { font-size:13px }
 .research-index a { color:var(--ink); font-weight:500; text-decoration:none }
 .research-index a:hover { color:var(--teal); text-decoration:underline }
@@ -741,17 +711,14 @@ body{
 .direction-step p { font-family:var(--sans); font-size:13px!important }
 #background .section-heading h2 { grid-column:1/-1 }
 @media(max-width:880px) {
-  .hero { grid-template-columns:1fr 1fr; gap:10px }
   .hero-links { gap:16px }
   .project-body,.more { gap:28px }
 }
 @media(max-width:760px) {
-  .hero, .more { grid-template-columns:1fr }
-  .hero { padding-block:42px 20px }
+  .more { grid-template-columns:1fr }
   .hero .hero-bio { font-size:15px }
-  .hero h1 { font-size:clamp(44px,12vw,65px) }
+  .hero h1 { font-size:clamp(40px,11vw,65px) }
   .hero h1 span { font-size:17px; margin-left:13px }
-  .hero-figure { max-width:490px }
   .project-heading { display:grid; grid-template-columns:auto 1fr; gap:12px }
   .project-heading>.status { grid-column:2; margin:0; justify-self:start }
   .project-heading>div { grid-column:2 }
@@ -772,7 +739,7 @@ body{
   .research-index { font-size:11px }
 }
 @media print {
-  .night, .hero-bio, .hero h1 span { background:white; color:black }
+  .hero-bio, .hero h1 span { background:white; color:black }
   .hero-links,.research-index { display:none }
 }
 
