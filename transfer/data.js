@@ -217,3 +217,8 @@ const trials = [
 {"pair": "DeepInteraction → BEVFusion", "shift": "Z +10 cm", "k": 15, "used": 100.0, "best": 118.0, "total": 189.0, "overlap": 0.6133333333333333},
 {"pair": "DeepInteraction → SparseFusion", "shift": "Z +10 cm", "k": 15, "used": 104.0, "best": 134.0, "total": 202.0, "overlap": 0.5555555555555556}
 ];
+const examples = [
+{"scene": "0332", "detector": "BEVFusion", "shift": "Yaw +1°", "counts": [{"model": "BEVFusion", "lost": 41, "clean": 1333}, {"model": "SparseFusion", "lost": 54, "clean": 1290}, {"model": "DeepInteraction", "lost": 113, "clean": 1236}]},
+{"scene": "0915", "detector": "SparseFusion", "shift": "Roll +1°", "counts": [{"model": "BEVFusion", "lost": 6, "clean": 798}, {"model": "SparseFusion", "lost": 12, "clean": 762}, {"model": "DeepInteraction", "lost": 6, "clean": 749}]},
+{"scene": "0039", "detector": "DeepInteraction", "shift": "Yaw −1°", "counts": [{"model": "BEVFusion", "lost": 9, "clean": 368}, {"model": "SparseFusion", "lost": 10, "clean": 357}, {"model": "DeepInteraction", "lost": 22, "clean": 372}]}
+];

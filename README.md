@@ -22,9 +22,19 @@ python -m http.server 8000
 Visit [localhost:8000](http://localhost:8000). GitHub Pages serves the same files from the root of `main`.
 
 - [Home](index.html) and [styles](styles.css) present the manuscripts, methods, projects and academic background.
-- [Explorer](transfer/index.html) uses [local data](transfer/data.js) and [vanilla JavaScript](transfer/explorer.js) for the supplementary [interactive experiment](https://jasongao1010.github.io/transfer/). Run `python transfer/extract.py ../Stress-Transfer/results/development.json` to regenerate the data from a sibling checkout.
+- [Stress-Transfer](https://jasongao1010.github.io/transfer/) pairs a draggable calibration comparison with 216 cross-detector trials. [Source](transfer/) · [Development data](https://github.com/JasonGao1010/Stress-Transfer/tree/main/data)
 - [Street illustration](assets/source/street.html) draws a synthetic point cloud in Canvas. Open with `?street`, `?social` or `?banner` for the three compositions.
+
+### Rebuild the explorer
+
+Use Python 3.10+ and a sibling [Stress-Transfer checkout](https://github.com/JasonGao1010/Stress-Transfer/tree/058f72157e4c138d7ac345acd2a8d24eb7b75472). The optional `--frames` flag uses Poppler to render the original camera pairs at 400 dpi.
+
+```sh
+python transfer/extract.py ../Stress-Transfer/results/development.json --frames
+```
+
+The [extractor](transfer/extract.py) reads transfer outcomes from `results/development.json` and full-scene counts from `data/mechanism.json`. Each camera pair shows one keyframe. The table next to it covers all keyframes in that scene.
 
 ### Figure credits
 
-The SERVE panels come from Figures 1 and 4 of Gao and Ma, *Semantic Evidence from Return Verification for LiDAR Segmentation*, using Spotting the Unexpected data (Nekrasov et al., 2025). The [paired camera views](https://github.com/JasonGao1010/Stress-Transfer/blob/main/assets/qualitative.pdf) show nuScenes scene 0332 (Caesar et al., CVPR 2020). Sensor data and images retain the respective dataset terms.
+The SERVE panels come from Figures 1 and 4 of Gao and Ma, *Semantic Evidence from Return Verification for LiDAR Segmentation*, using Spotting the Unexpected data (Nekrasov et al., 2025). The [paired camera views](https://github.com/JasonGao1010/Stress-Transfer/blob/main/assets/qualitative.pdf) show nuScenes scenes 0332, 0915 and 0039 (Caesar et al., CVPR 2020). Sensor data and images retain the respective dataset terms.
